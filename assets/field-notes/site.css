@@ -206,3 +206,56 @@ dialog{width:min(92%,640px);padding:0;border:1px solid #404047;border-radius:12p
  .portal h2{font-size:clamp(.8rem,3.54vw,.93rem);margin-inline:6px;text-align:center}
  .credits a{padding:10px}.credit-name{font-size:.91rem}
 }
+
+/* Compact two-column front page. Keep the reader, search and other pages at device scale. */
+@media (max-width:760px) {
+ body:has(main > .hero) {
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  & header .wrap{height:max(32px,7.6vw);gap:1.65vw}
+  & .brand{font-size:2.65vw;gap:1vw}
+  & .brand svg{width:4.2vw;height:4.2vw}
+  & .menu{display:none}
+  & nav{display:flex;gap:0;font-size:2vw}
+  & nav a{padding-inline:1.05vw}
+  & .tools{gap:0}
+  & .tools .search,& .tools a{display:grid;place-items:center;width:max(24px,5.7vw);min-height:32px}
+  & .tools svg,& .tools a svg{width:2.85vw;height:2.85vw}
+  & .tools{margin-right:-1.4vw}
+  & .night-scene{width:91vw;left:28.5%;mask-image:linear-gradient(90deg,transparent 3%,#000 22%)}
+  & .hero:after{background:linear-gradient(to top,#0a0a0b,transparent 19%),linear-gradient(to right,#0a0a0b 26%,transparent 51%)}
+  & .hero .wrap{min-height:37.9vw;padding:3vw 0}
+  & .hero .kicker{font-size:1.66vw;gap:1.2vw}
+  & .signal{gap:.2vw;height:2.2vw}
+  & .signal i{width:.2vw;height:calc(var(--h) * .48)}
+  & .hero h1{font-size:8.55vw;margin:.8vw 0 1.4vw}
+  & .hero p{font-size:1.62vw;line-height:1.65;max-width:43%}
+  & .motion-toggle{right:4%;top:auto;bottom:2.4vw;width:max(22px,4.4vw);height:max(22px,4.4vw)}
+  & .motion-toggle svg{width:2.4vw;height:2.4vw}
+  & .shelves{gap:2vw;margin-top:1.6vw}
+  & .portal{display:flex;gap:1.1vw;padding:0 1.25vw 0 0;border-radius:1vw}
+  & .portal .cover{width:28%;aspect-ratio:1.56;mask-image:linear-gradient(90deg,black 75%,transparent)}
+  & .portal .cover:before{inset:-3% -17%}
+  & .portal h2{font-size:1.97vw;margin:0;text-align:left}
+  & .portal p{display:block;font-size:1.42vw;line-height:1.35;margin-top:.55vw}
+  & .portal>span{display:block;font-size:2.4vw}
+  & .tabbar{display:flex;gap:1vw;margin:1vw 0 2.9vw}
+  & .tabs:has(button){display:flex;flex-wrap:nowrap;justify-content:start;gap:0;padding:0;overflow-x:auto;scrollbar-width:none}
+  & .tabs:has(button) button{font-size:1.9vw;padding-inline:.96vw;height:max(28px,6.5vw)}
+  & .tabs button:first-child{padding-left:0}
+  & .tabs button.active{color:var(--paper)}
+  & .tabs button.active:after{display:block;height:max(1px,.3vw);bottom:0}
+  & .switch{display:flex;gap:0}
+  & .switch button{width:max(24px,5.6vw);height:max(24px,5.5vw);border-radius:.8vw}
+  & .switch svg{width:2.3vw;height:2.3vw}
+  & .posts:not(.list){grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5vw 2vw}
+  & .post .cover{border-radius:.85vw}
+  & .posts:not(.list) .meta{margin:1.85vw 0 1vw;gap:1.15vw;font-size:1.62vw}
+  & .posts:not(.list) .tag{font-size:1.54vw;gap:.7vw}
+  & .posts:not(.list) .tag svg{width:1.9vw;height:1.9vw}
+  & .posts:not(.list) .date:before{margin-right:1.15vw}
+  & .posts:not(.list) h2{font-size:2.88vw}
+  & .posts:not(.list) p{font-size:1.48vw;margin-top:1vw;line-height:1.7}
+  & footer{margin-top:7vw}
+  & footer .wrap{font-size:2.15vw;min-height:12vw}
+ }
+}
