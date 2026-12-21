@@ -295,7 +295,22 @@ function render(){
   main.innerHTML='<section class="wrap inner archive"><div class="kicker">Articles &amp; write-ups</div><h1 class="title">Archive</h1>'+
   [...new Set(library.map(p=>p.year))].map(year=>'<h2>'+year+'</h2>'+library.filter(p=>p.year===year).map(p=>row(p)).join('')).join('')+'</section>';
  } else if(key==='about'){
-  main.innerHTML='<section class="wrap inner bio"><div class="kicker">About the author</div><h1 class="title">Jude Nwadinobi</h1><div class="photo"></div><div class="prose"><p>I’m Jude, also known as 0xd4rk5id3. I’m a security researcher and CTF player based in Nigeria. Most of my research focuses on WordPress and web applications.</p><p>I hold the eJPT certification. Here I share competition write-ups, red team notes, and lessons from my research.</p><p><a href="https://github.com/d4rk5id3r" target="_blank" rel="noopener">GitHub</a> &nbsp; &nbsp; <a href="#archive">Read the archive</a></p></div></section>';
+  main.innerHTML=`<section class="wrap inner bio">
+    <div class="kicker">About the author</div>
+    <h1 class="title">Jude Nwadinobi</h1>
+    <div class="photo" aria-hidden="true"></div>
+    <div class="prose">
+      <p>Hey, I’m Jude. Online, I go by <strong>0xd4rk5id3</strong>. I’m a security researcher and CTF player based in Nigeria. Welcome to Field Notes.</p>
+      <p>Have you ever finished reading a write-up, understood every single step, and still wondered, <em>“How did you know to look there?”</em></p>
+      <p>That’s the part I want to write about.</p>
+      <p>In January 2023, I published a <a href="${esc(red.url)}">walkthrough of RED</a>, a challenge on VulnHub. Back then, WordPress was part of the puzzle. These days, I spend most of my research time reading the code behind <a href="#wordpress">WordPress plugins and themes</a>.</p>
+      <p>One thing changes when you go from a CTF to a real plugin. In a CTF, someone has gone to the trouble of hiding a flag for you. With a plugin, I can spend an entire evening following a hunch only to find out the developer thought of it too.</p>
+      <p>That evening might take up one sentence in a finished write-up. To me, it’s often the most interesting part of the story.</p>
+      <p>So when I write about a challenge, a red team exercise or a piece of research, I try to leave those moments in. What caught my eye? Where did I get stuck? What finally made me change my mind?</p>
+      <p>If you’re curious about the same things, <a href="#archive">pick a write-up</a>. When you get to the first clue, pause for a second. Where would you look next?</p>
+      <p class="micro">eJPT certified &nbsp; · &nbsp; <a href="https://github.com/d4rk5id3r" target="_blank" rel="noopener">GitHub</a> &nbsp; · &nbsp; <a href="#articles">Articles</a></p>
+    </div>
+  </section>`;
  } else {
   home();
   if(key==='search'){
