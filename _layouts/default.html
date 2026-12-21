@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0a0b">
 <title>{% if page.path == "index.md" %}Field Notes{% else %}{{ page.title | default: page.name | escape }}{% endif %} • 0xd4rk5id3</title>
-<link rel="stylesheet" href="{{ '/assets/field-notes/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/field-notes/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script src="{{ '/assets/field-notes/site.js' | relative_url }}" defer></script>
 </head>
 <body data-home="{{ '/' | relative_url }}">
