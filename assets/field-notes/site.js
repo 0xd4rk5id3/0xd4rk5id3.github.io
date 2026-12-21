@@ -37,13 +37,69 @@ if(index){
       year:stamp[3],sort:Date.UTC(+stamp[3],month,+stamp[2]),date:monthNames[month]+' '+stamp[2].padStart(2,'0')+', '+stamp[3]});
   }
   posts.sort((a,b)=>b.sort-a.sort);
-  posts.forEach((p,n)=>p.i=n%12);
 }
 const icons=['','<path d="M3 3 7 4 20 17 17 20 4 7 3 3ZM14 20l6-6M18.5 18.5 22 22M3 21l6-6M4 14l6 6M14 7l4-4h3v3l-4 4"/>','<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 8 4 4-4 4m7 0h5"/>','<path d="M5 22V3c5-5 9 5 15 0v11c-6 5-10-5-15 0"/>','<path d="M9 3h6m-5 0v7L3.8 19a1.4 1.4 0 0 0 1.1 2h14.2a1.4 1.4 0 0 0 1.1-2L14 10V3M7 15h10"/>'];
 let filter=0,list=false;
 const svg=body=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+body+'</svg>';
-const cover=p=>`<div class="cover ${p.i<6?'noir':'ink'}" aria-hidden="true" style="--x:${p.i%2*100}%;--y:${Math.floor((p.i%6)/2)*50}%"></div>`;
-const tag=p=>`<span class="tag">${svg(icons[1+p.i%4])}${esc(categories[p.cat])}</span>`;
+// Names are permanent keys so a new post cannot reshuffle the artwork.
+// Each sheet has two columns and three rows, numbered from the top left.
+const prints=new Map([
+ ['opacity', [1,0]], ['hijack',[1,1]], ['alfred',[1,2]], ['pov',[1,3]],
+ ['blueprint',[1,4]], ['bounty hacker',[1,5]],
+ ['ide',[2,0]], ['source',[2,1]], ['monitoring',[2,2]], ['cmess',[2,3]],
+ ['overpass',[2,4]], ['jangow',[2,5]],
+ ['cereal',[3,0]], ['res',[3,1]], ['topology',[3,2]],
+ ['htb cyber apocalypse 2024',[3,3]], ['wordpress security research',[3,4]],
+ ['red: vulnhub machine walkthrough',[3,5]]
+]);
+const cover=p=>{
+ const position=prints.get(p.title.toLowerCase().trim());
+ if(!position)return `<div class="cover letterpress" aria-hidden="true">${esc(p.title.slice(0,2).toUpperCase())}</div>`;
+ const [sheet,tile]=position;
+ return `<div class="cover print sheet-${sheet}" aria-hidden="true" style="--x:${tile%2*100}%;--y:${Math.floor(tile/2)*50}%"></div>`;
+};
+const wp={title:'WordPress Security Research',url:'#wordpress',summary:'Plugin security · Patchstack · Wordfence · CVEs',date:'Research',label:'WordPress'};
+const red={title:'RED: VulnHub Machine Walkthrough',url:'https://medium.com/@juden098/red-vulnhub-machine-walkthrough-ccd0620a3812',
+ summary:'A WordPress investigation from a blue team perspective.',label:'Medium',date:'Jan 11, 2023',year:'2023',sort:Date.UTC(2023,0,11)};
+const articles=[...posts.filter(p=>/^(articles|wordpress( security)?( research)?)$/i.test(categories[p.cat])),red];
+const library=[...posts,red].sort((a,b)=>b.sort-a.sort);
+const arrow='<span class="direction" aria-hidden="true">↗</span>';
+const profiles=[
+ {name:'Patchstack',count:'305',unit:'Reports',url:'https://patchstack.com/database/researchers/4e4561e4-5f79-419b-9832-33d7fd94c5a4'},
+ {name:'Wordfence',count:'323',unit:'All-time discoveries',url:'https://www.wordfence.com/threat-intel/vulnerabilities/researchers/0xd4rk5id3'}
+];
+const label=p=>p.label||categories[p.cat];
+const portal=(page,p,heading,line)=>`<a href="#${page}" class="portal">${cover(p)}<div><h2>${heading}</h2><p>${line}</p></div><span aria-hidden="true">→</span></a>`;
+const shelves=`<section class="wrap shelves" aria-label="Featured sections">
+ ${portal('wordpress',wp,'WordPress Security','Research & disclosures')}
+ ${portal('articles',red,'Articles','Writing on security')}
+</section>`;
+for(const [key,title] of [['wordpress','WordPress'],['articles','Articles']]){
+ const link=document.createElement('a');
+ link.href=base+'#'+key;link.textContent=title;
+ nav.insertBefore(link,nav.querySelector('a[href$="#archive"]'));
+}
+function readingList(items){
+ return items.map(p=>`<a class="feature" href="${esc(p.url)}">${cover(p)}<div>
+ <div class="byline">${esc(label(p))} &nbsp; / &nbsp; ${esc(p.date)}</div>
+ <h2>${esc(p.title)} ${p===red?arrow:''}</h2><p>${esc(p.summary)}</p></div></a>`).join('');
+}
+function researchPage(){
+ const related=articles.filter(p=>/wordpress/i.test([label(p),p.title,p.summary].join(' ')));
+ return `<section class="wrap inner desk">
+ <div class="lead"><div><div class="kicker">Security research</div><h1 class="title">WordPress</h1>
+ <p>I research WordPress plugins and themes. My public reports and disclosure credits are listed on Patchstack and Wordfence under <b>0xd4rk5id3</b>.</p></div>${cover(wp)}</div>
+ <div class="credits">${profiles.map(p=>`<a href="${p.url}"><div class="credit-name">${p.name} ${arrow}</div><div class="count"><strong>${p.count}</strong> ${p.unit}</div></a>`).join('')}</div>
+ <p class="asof">Profile counts as of 21 December 2026. Each platform counts reports separately.</p>
+ <div class="kicker related">Related writing</div>${readingList(related)}
+ </section>`;
+}
+function articlesPage(){
+ return `<section class="wrap inner desk"><div class="kicker">Jude Nwadinobi</div><h1 class="title">Articles</h1>
+ ${readingList(articles)}<a class="more" href="https://medium.com/@juden098">My Medium profile ${arrow}</a></section>`;
+}
+
+const tag=p=>`<span class="tag">${svg(icons[1+(p.cat||0)%4])}${esc(label(p))}</span>`;
 const meta=p=>`<div class="meta">${tag(p)}<span class="date">${p.date}</span></div>`;
 const card=p=>`<a class="post" href="${esc(p.url)}">${cover(p)}<div>${meta(p)}<h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p></div></a>`;
 const row=(p,search=false)=>`<a class="row" href="${esc(p.url)}">${search?cover(p):'<time>'+p.date+'</time>'}<strong>${esc(p.title)}</strong>${tag(p)}</a>`;
@@ -212,7 +268,8 @@ function mountMotion(){
 
 function home(){
  main.innerHTML=`<section class="hero"><div class="night-scene" aria-hidden="true"><canvas></canvas></div><button type="button" class="motion-toggle" aria-label="Pause animation"></button><div class="wrap"><div class="kicker"><span class="signal" aria-hidden="true"><i style="--h:4px;--d:-0.00s"></i><i style="--h:10px;--d:-0.37s"></i><i style="--h:16px;--d:-0.74s"></i><i style="--h:7px;--d:-1.11s"></i><i style="--h:20px;--d:-1.48s"></i><i style="--h:14px;--d:-1.85s"></i><i style="--h:6px;--d:-2.22s"></i><i style="--h:13px;--d:-2.59s"></i><i style="--h:8px;--d:-2.96s"></i><i style="--h:4px;--d:-3.33s"></i></span>Offensive Security</div>
- <h1>FIELD NOTES</h1><p>I write about red teaming, penetration testing, and the CTF challenges that kept me up at night.</p></div></section>
+ <h1>FIELD NOTES</h1><p>I research WordPress security and write about red teaming, penetration testing, and CTFs.</p></div></section>
+ ${shelves}
  <section class="wrap" aria-label="Write-ups"><div class="tabbar">
  <div role="group" aria-label="Topics" class="tabs">${categories.map((c,i)=>'<button data-cat="'+i+'">'+esc(c)+'</button>').join('')}</div>
  <div class="switch" role="group" aria-label="Post layout"><button aria-label="Grid view" data-view="grid">${svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>')}</button>
@@ -230,9 +287,13 @@ function render(){
    const on=a.hash==='#'+key;a.classList.toggle('active',on);
    if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- if(key==='archive'){
-  main.innerHTML='<section class="wrap inner archive"><div class="kicker">All write-ups</div><h1 class="title">Archive</h1>'+
-  [...new Set(posts.map(p=>p.year))].map(year=>'<h2>'+year+'</h2>'+posts.filter(p=>p.year===year).map(p=>row(p)).join('')).join('')+'</section>';
+ if(key==='wordpress'){
+  main.innerHTML=researchPage();
+ } else if(key==='articles'){
+  main.innerHTML=articlesPage();
+ } else if(key==='archive'){
+  main.innerHTML='<section class="wrap inner archive"><div class="kicker">Articles &amp; write-ups</div><h1 class="title">Archive</h1>'+
+  [...new Set(library.map(p=>p.year))].map(year=>'<h2>'+year+'</h2>'+library.filter(p=>p.year===year).map(p=>row(p)).join('')).join('')+'</section>';
  } else if(key==='about'){
   main.innerHTML='<section class="wrap inner bio"><div class="kicker">About the author</div><h1 class="title">Jude Nwadinobi</h1><div class="photo"></div><div class="prose"><p>I’m Jude, also known as 0xd4rk5id3. I’m a security researcher and CTF player based in Nigeria. Most of my research focuses on WordPress and web applications.</p><p>I hold the eJPT certification. Here I share competition write-ups, red team notes, and lessons from my research.</p><p><a href="https://github.com/d4rk5id3r" target="_blank" rel="noopener">GitHub</a> &nbsp; &nbsp; <a href="#archive">Read the archive</a></p></div></section>';
  } else {
@@ -242,12 +303,12 @@ function render(){
     showSearch();
   }
  }
- document.title=(key==='archive'?'Archive':key==='about'?'About':'Field Notes')+' • 0xd4rk5id3';
+ document.title=(key==='wordpress'?'WordPress Security Research':key==='articles'?'Articles':key==='archive'?'Archive':key==='about'?'About':'Field Notes')+' • 0xd4rk5id3';
  window.scrollTo(0,0);
 }
 function search(){
  const terms=field.value.trim().toLowerCase().split(/\s+/);
- const results=posts.filter(p=>terms.every(t=>[p.title,p.summary,categories[p.cat],p.date].join(' ').toLowerCase().includes(t)));
+ const results=[wp,...library].filter(p=>terms.every(t=>[p.title,p.summary,label(p),p===red?"articles":"",p.date].join(' ').toLowerCase().includes(t)));
  $('#results').innerHTML=results.map(p=>row(p,true)).join('')||'<p>No matching posts. Try “CTF” or “WordPress”.</p>'
 }
 function showSearch(){if(!index){location.href=base+'#search';return}closeMenu();field.value='';search();modal.showModal();field.focus()}
