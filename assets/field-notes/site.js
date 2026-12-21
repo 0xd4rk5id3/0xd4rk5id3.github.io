@@ -297,17 +297,35 @@ function render(){
  } else if(key==='about'){
   main.innerHTML=`<section class="wrap inner bio">
     <div class="kicker">About the author</div>
-    <h1 class="title">Jude Nwadinobi</h1>
+    <h1 class="title">Welcome to 0xd4rk5id3</h1>
     <div class="photo" aria-hidden="true"></div>
     <div class="prose">
-      <p>Hey, I’m Jude. Online, I go by <strong>0xd4rk5id3</strong>. I’m a security researcher and CTF player based in Nigeria. Welcome to Field Notes.</p>
-      <p>Have you ever finished reading a write-up, understood every single step, and still wondered, <em>“How did you know to look there?”</em></p>
-      <p>That’s the part I want to write about.</p>
-      <p>In January 2023, I published a <a href="${esc(red.url)}">walkthrough of RED</a>, a challenge on VulnHub. Back then, WordPress was part of the puzzle. These days, I spend most of my research time reading the code behind <a href="#wordpress">WordPress plugins and themes</a>.</p>
-      <p>One thing changes when you go from a CTF to a real plugin. In a CTF, someone has gone to the trouble of hiding a flag for you. With a plugin, I can spend an entire evening following a hunch only to find out the developer thought of it too.</p>
-      <p>That evening might take up one sentence in a finished write-up. To me, it’s often the most interesting part of the story.</p>
-      <p>So when I write about a challenge, a red team exercise or a piece of research, I try to leave those moments in. What caught my eye? Where did I get stuck? What finally made me change my mind?</p>
-      <p>If you’re curious about the same things, <a href="#archive">pick a write-up</a>. When you get to the first clue, pause for a second. Where would you look next?</p>
+      <p>Here you can find articles about computer security, with a particular interest in web application security, vulnerability research, red teaming and other things I find interesting in the world of hacking.</p>
+      <p>I also document my solutions to Capture The Flag challenges, alongside some of my discoveries while researching real-world applications. Hopefully, if you’ve ever been curious about what goes through someone else’s mind while trying to figure out how something works, you’ll find some of these interesting.</p>
+      <p>Anyway, let me tell you a little bit about myself and why this blog exists.</p>
+      <p>My name is Jude Nwadinobi, and I’m a self-taught security researcher, better known online as <strong>0xd4rk5id3</strong>.</p>
+      <p>My journey into cybersecurity started sometime in 2023.</p>
+      <p>If you go through some of the <a href="#archive">older posts on this blog</a>, you can actually follow parts of that journey. From solving relatively simple machines on TryHackMe and VulnHub to participating in hacking competitions and eventually conducting vulnerability research on software used by thousands, sometimes millions, of people around the world.</p>
+      <p>Somewhere along that journey, I developed a particular fascination with source code.</p>
+      <p>There’s something incredibly fascinating about being able to download a piece of software, sit in front of your computer, read through thousands of lines of code written by someone you’ve never met, and discover something about their software that even they might not be aware of.</p>
+      <p>And all you really need to get started is a computer, an internet connection and an unhealthy amount of curiosity.</p>
+      <p>Over the past few years, I’ve spent a considerable amount of time researching the <a href="#wordpress">WordPress ecosystem</a>, discovering and responsibly disclosing hundreds of security vulnerabilities, earning several CVEs and working with platforms such as Wordfence and Patchstack.</p>
+      <p>I’ve also had the opportunity to participate in various cybersecurity competitions, meet incredibly talented individuals and learn things I probably would never have discovered on my own.</p>
+      <p>And yet, with every new discovery, I become increasingly aware of how much I still don’t understand about computers.</p>
+      <p>Which brings me to why I created this blog.</p>
+      <p>One of the things I find particularly fascinating about hacking is the amount of knowledge hidden behind seemingly ordinary things.</p>
+      <p>Think about it for a moment.</p>
+      <p>You’re probably reading this article on your phone or computer. Somewhere along the way, your browser resolved a domain name, established a connection with a remote server, received a bunch of instructions and somehow turned all of that into the very page you’re looking at right now.</p>
+      <p>How exactly does all of that work?</p>
+      <p>Who decided it should work that way?</p>
+      <p>And what happens when something behaves differently from what its creator intended?</p>
+      <p>These are the kinds of questions that make computer security so interesting to me.</p>
+      <p>Through this blog, I hope to document my attempts at answering some of those questions, share the things I discover along the way and perhaps inspire someone else to develop the same curiosity.</p>
+      <p>I’m by no means an expert. There’s still an overwhelming amount of stuff out there that I would love to learn, understand, experiment with and occasionally break.</p>
+      <p>And hopefully, a few years from now, I’ll come back to some of these articles, laugh at how little I knew and appreciate how far I’ve come.</p>
+      <p>Until then, you’re more than welcome to follow along.</p>
+      <p><strong>Stay curious. Question everything.</strong></p>
+      <p><strong>— 0xd4rk5id3</strong></p>
       <p class="micro">eJPT certified &nbsp; · &nbsp; <a href="https://github.com/d4rk5id3r" target="_blank" rel="noopener">GitHub</a> &nbsp; · &nbsp; <a href="#articles">Articles</a></p>
     </div>
   </section>`;
