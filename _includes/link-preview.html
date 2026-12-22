@@ -1,0 +1,18 @@
+{%- assign preview = site.data.previews[page.path] -%}
+{%- assign home = false -%}
+{%- if page.path == "index.md" -%}{%- assign home = true -%}{%- endif -%}
+{%- if home -%}{%- assign og_title = "Field Notes" -%}{%- else -%}{%- assign og_title = preview.title | default: page.title | default: page.name -%}{%- endif -%}
+{%- assign og_description = preview.description | default: "WordPress security research, red teaming, penetration testing, and CTF write-ups." -%}
+{%- assign og_image = preview.image | default: "default.jpg" | prepend: "/assets/previews/" | absolute_url -%}
+<meta name="description" content="{{ og_description | escape }}">
+<meta property="og:type" content="{% if home %}website{% else %}article{% endif %}">
+<meta property="og:site_name" content="0xd4rk5id3">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:description" content="{{ og_description | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover art for {{ og_title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
