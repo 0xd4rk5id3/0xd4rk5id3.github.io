@@ -1,0 +1,81 @@
+# Link previews. Key = path of the post's .md file. image = file in assets/previews/ (1200x630 JPG).
+
+"posts/tryhackme/opacity.md":
+  title: "Opacity"
+  description: "TryHackMe walkthrough: Enumeration, File-Upload"
+  image: opacity.jpg
+
+"posts/tryhackme/hijack.md":
+  title: "Hijack"
+  description: "TryHackMe walkthrough: Enumeration, session-hijacking"
+  image: hijack.jpg
+
+"posts/tryhackme/Alfred Walkthrough.md":
+  title: "Alfred"
+  description: "TryHackMe walkthrough: Enumeration, Windows, Token-Impersonation"
+  image: alfred.jpg
+
+"posts/hackthebox/pov.md":
+  title: "POV"
+  description: "Hack The Box walkthrough: .NET Deserialization, enumeration, Token-Abuse"
+  image: pov.jpg
+
+"posts/tryhackme/BluePrint.md":
+  title: "Blueprint"
+  description: "TryHackMe walkthrough: Enumeration, Windows, NTLM, Hash-cracking"
+  image: blueprint.jpg
+
+"posts/tryhackme/BountyHacker.md":
+  title: "Bounty Hacker"
+  description: "TryHackMe walkthrough: Enumeration, FTP, tar, Priv-esc"
+  image: bounty-hacker.jpg
+
+"posts/tryhackme/IDE.md":
+  title: "IDE"
+  description: "TryHackMe walkthrough: Enumeration, FTP, Public-Exploit"
+  image: ide.jpg
+
+"posts/tryhackme/Source.md":
+  title: "Source"
+  description: "TryHackMe walkthrough: webmin, RCE, CVE-2019-15107"
+  image: source.jpg
+
+"posts/proving_grounds/monitoring.md":
+  title: "Monitoring"
+  description: "Proving Grounds walkthrough: RCE, enumeration, nagios RCE"
+  image: monitoring.jpg
+
+"posts/tryhackme/cmess.md":
+  title: "Cmess"
+  description: "TryHackMe walkthrough: Security, cron, enumeration, tar, cms"
+  image: cmess.jpg
+
+"posts/tryhackme/overpass.md":
+  title: "Overpass"
+  description: "TryHackMe walkthrough: Security, owasp top 10, cron, enumeration"
+  image: overpass.jpg
+
+"posts/vulnhub/jangow.md":
+  title: "Jangow"
+  description: "VulnHub walkthrough: enumeration"
+  image: jangow.jpg
+
+"posts/vulnhub/cereal.md":
+  title: "Cereal"
+  description: "VulnHub walkthrough: PHP serialization, RCE, enumeration, Command Injection, cron"
+  image: cereal.jpg
+
+"posts/tryhackme/Res.md":
+  title: "Res"
+  description: "TryHackMe walkthrough: SGBD, RCE, Hash-Cracking, enumeration, SUID Binaries"
+  image: res.jpg
+
+"posts/hackthebox/topology.md":
+  title: "Topology"
+  description: "Hack The Box walkthrough: Latex Injection, Hash-Cracking, enumeration, SUID Binaries"
+  image: topology.jpg
+
+"posts/CTF Competitions/ctf.md":
+  title: "HTB Cyber Apocalypse 2024"
+  description: "CTF write-up: Forensics, Binary-Exploitation, Misc, Cryptography, Hardware"
+  image: htb-cyber-apocalypse-2024.jpg
